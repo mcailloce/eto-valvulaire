@@ -7,7 +7,9 @@ Aide-mémoire personnel pour l'ETO peropératoire en chirurgie valvulaire : mesu
 - `draw.js` : schémas des coupes
 - `app.js` : navigation, recherche, calculateurs
 
-Page statique, sans installation : ouvrir `index.html`.
+- `manifest.json`, `sw.js` : installation sur l'écran d'accueil et usage hors connexion
+
+Page statique : https://mcailloce.github.io/eto-valvulaire/
 
 ## Sources
 

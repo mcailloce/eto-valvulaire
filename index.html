@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>ETO valvulaire au bloc</title>
-<meta name="claude:search" content="Aide-mémoire interactif en français pour l'ETO peropératoire en chirurgie valvulaire. On choisit une intervention (RVA, plastie mitrale, Tirone, TAVI, plastie tricuspide) et la page montre les mesures à faire avant et après CEC : coupe, degré, temps du cycle, valeur normale et seuil. Schémas de coupes annotés, module SAM, calculateur de mismatch patient-prothèse, recherche et favoris.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d10);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#565c68,#a4abb8);--rule:light-dark(#d9dce3,#2c3038);--soft:light-dark(#f2f3f6,#171a20);--sys:light-dark(#c4201b,#ff8078);--dia:light-dark(#1b48c9,#8fb0ff);--cal:#ffe14a;--scan:#050608}
@@ -68,4 +71,5 @@ svg text{font-family:Barlow,sans-serif}
 <script src="data.js"></script>
 <script src="draw.js"></script>
 <script src="app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
