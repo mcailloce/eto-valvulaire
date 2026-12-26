@@ -1,0 +1,18 @@
+# ETO valvulaire au bloc
+
+Aide-mémoire personnel pour l'ETO peropératoire en chirurgie valvulaire : mesures à faire avant et après CEC, coupe, degré, temps du cycle, valeur normale et seuil.
+
+- `index.html` : page et styles
+- `data.js` : mesures, seuils et sources
+- `draw.js` : schémas des coupes
+- `app.js` : navigation, recherche, calculateurs
+
+Page statique, sans installation : ouvrir `index.html`.
+
+## Sources
+
+Valeurs relevées dans le [Précis d'anesthésie cardiaque 6](https://pac6.ch) (P.-G. Chassot, D. Bettex) et les [recommandations ESC/EACTS 2025](https://doi.org/10.1093/eurheartj/ehaf194). Les textes et figures d'origine restent la propriété de leurs auteurs ; les schémas de ce dépôt sont originaux.
+
+## Avertissement
+
+Contenu non relu par un tiers. Ne remplace ni le jugement clinique, ni les protocoles du service, ni les notices des dispositifs.

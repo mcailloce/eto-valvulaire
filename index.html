@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>ETO valvulaire au bloc</title>
+<meta name="claude:search" content="Aide-mémoire interactif en français pour l'ETO peropératoire en chirurgie valvulaire. On choisit une intervention (RVA, plastie mitrale, Tirone, TAVI, plastie tricuspide) et la page montre les mesures à faire avant et après CEC : coupe, degré, temps du cycle, valeur normale et seuil. Schémas de coupes annotés, module SAM, calculateur de mismatch patient-prothèse, recherche et favoris.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d10);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#565c68,#a4abb8);--rule:light-dark(#d9dce3,#2c3038);--soft:light-dark(#f2f3f6,#171a20);--sys:light-dark(#c4201b,#ff8078);--dia:light-dark(#1b48c9,#8fb0ff);--cal:#ffe14a;--scan:#050608}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dia);outline-offset:2px}
+a{color:var(--dia)}.wrap{max-width:1160px;margin:auto;padding-inline:16px}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--scan);color:#f3f4f7}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding-block:14px}
+.hero h1{font-size:clamp(30px,5vw,50px)}.hero p{margin:8px 0 0;color:#c3c8d2;max-width:42ch}
+.hero svg{width:100%;max-height:290px}
+.find{display:flex;gap:8px;padding:12px 0}
+.find input{flex:1;height:48px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);padding:0 14px;font-size:16px}
+.grp{padding-top:20px}.grp h2{font-size:24px;padding-bottom:8px}
+.go{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px}
+.go>div{display:flex;border-top:1px solid var(--rule)}
+.go a{flex:1;color:inherit;text-decoration:none;padding:12px 0;min-height:60px}.go b{display:block;font-size:18px;font-weight:600}.go span{color:var(--mut);font-size:15px}
+.star{width:48px;border:0;background:none;color:var(--mut)}.star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}.star[aria-pressed=true] svg{fill:var(--cal);stroke:light-dark(#8a6d00,#ffe14a)}
+.bar{display:flex;align-items:center;gap:6px;padding-block:8px}.bar h1{flex:1;font-size:clamp(22px,4.6vw,34px)}.back{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;text-decoration:none;display:grid;place-items:center}
+.top .star{color:#c3c8d2}.top .star[aria-pressed=true] svg{stroke:#ffe14a}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--rule);background:var(--bg)}
+.seg button{height:48px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.stage{background:var(--scan);color:#fff;position:sticky;top:0;z-index:3;padding-block:6px}
+.stage svg{display:block;width:100%;height:min(31vh,250px)}
+.cap{display:flex;gap:10px;justify-content:center;font-size:14px;color:#d6dae2;text-align:center;flex-wrap:wrap;padding:2px 12px 4px}
+.cols{max-width:1160px;margin:auto}
+.m{border-bottom:1px solid var(--rule)}
+.m>button{display:grid;width:100%;text-align:start;border:0;background:none;padding:12px 16px;gap:8px}
+.m.on{background:var(--soft)}
+.m h3{font-size:20px}.where{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px;align-items:baseline}
+.where b{font:700 17px "Barlow Semi Condensed",sans-serif}.S{color:var(--sys);font-weight:600}.D{color:var(--dia);font-weight:600}.N{color:var(--mut);font-weight:600}
+.val{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.val small{display:block;color:var(--mut);font-size:13px}.val strong{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;display:block}
+.val .q{display:block;margin-bottom:4px}.val .q i{font:500 13px Barlow,sans-serif;color:var(--mut);display:block}
+.more{padding:0 16px 14px;font-size:16px}.more p{margin:0 0 8px;max-width:66ch}
+.sec{padding:20px 16px 8px;font-size:22px}
+.note{margin:0;padding:12px 16px;background:light-dark(#fff3b0,#3a3208);font-size:15px}
+.fold>summary{padding:0 16px;min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer;border-bottom:1px solid var(--rule)}.fold>summary::before{content:"+";font-size:22px;width:24px}.fold[open]>summary::before{content:"–"}
+.stop{background:light-dark(#b51c17,#5c1310);color:#fff;padding:16px;margin-top:0}.stop h2{font-size:22px}.stop ul{margin:8px 0 0;padding-left:20px}.stop li{margin-bottom:5px}
+.calc{display:grid;gap:0 32px;padding-block:14px}.fld{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding:8px 0}.fld small{display:block;color:var(--mut);font-size:14px}
+.fld input,.fld select{height:46px;width:100%;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:0 10px;font-size:18px}
+.res{background:var(--scan);color:#fff;padding:18px;margin-top:14px;align-self:start}.res .big{font-size:44px;color:var(--cal)}.res p{margin:6px 0}.res ul{padding-left:20px;margin:6px 0}
+.btn{height:46px;border:1px solid var(--mut);background:none;border-radius:8px;padding:0 16px;margin-top:12px}
+.txt{padding-block:8px}.txt h2{font-size:24px;padding:18px 0 6px}.txt li{margin-bottom:6px}.txt p{max-width:68ch}
+.views{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding-block:16px}.views svg{width:100%;background:var(--scan);display:block}.views h3{font-size:20px;padding:8px 0 4px}.views p{margin:0;font-size:15px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{height:60px;display:grid;place-content:center;justify-items:center;text-decoration:none;color:var(--mut);font-size:13px;font-weight:500;gap:3px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--ink);font-weight:600}
+footer{padding:24px 0;font-size:14px;color:var(--mut)}
+svg text{font-family:Barlow,sans-serif}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 42vw}.hero p{font-size:15px}}
+@media(min-width:900px){.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.stage{padding:14px}.stage svg{height:min(56vh,440px)}.calc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+</style>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body></html>
