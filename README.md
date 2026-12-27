@@ -1,10 +1,12 @@
 # ETO valvulaire au bloc
 
-Aide-mémoire personnel pour l'ETO peropératoire en chirurgie valvulaire : mesures à faire avant et après CEC, coupe, degré, temps du cycle, valeur normale et seuil.
+Aide-mémoire personnel d'échocardiographie, en deux parties : ETO péri-CEC (mesures avant et après CEC en chirurgie valvulaire) et évaluation cardiaque en ETT et ETO (fuites, rétrécissements, cavités, fonction).
 
 - `index.html` : page et styles
 - `data.js` : mesures, seuils et sources
 - `sev.js` : critères de sévérité ETT/ETO (RA, IA, RM, IM, RT, IT)
+- `eval.js` : cavités, fonction, péricarde, aorte, cardiomyopathies
+- `doppler.js` : spectres Doppler simulés par calcul
 - `draw.js` : schémas des coupes
 - `app.js` : navigation, recherche, calculateurs
 
