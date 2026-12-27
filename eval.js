@@ -72,7 +72,7 @@ const E2=[
  t:['Centrer la vue sur le VD : l’apicale standard sous-estime sa taille.','Varier la profondeur et l’angle de 0 à 30° pour obtenir le plus grand diamètre.'],z:'Dilatation aiguë à paroi fine : embolie, infarctus du VD. Paroi épaisse : HTP chronique.'},
 {id:'ev-htp',n:'Hypertension pulmonaire',v:'Cœur droit',src:['ph','hp','rh'],
  k:[{i:'tr',n:'Vmax de l’IT',u:'m/s',d:'u',b:[2.8,3.4],x:[1,1],l:['≤ 2,8','2,9-3,4','> 3,4'],g:[0,2,3],p:'S',a:'Apicale 4 cavités, admission du VD, sous-costale (continu)',o:'0°, 60° et 100° (continu)',e:'IT non mesurable : raisonner sur les autres signes.',w:'trv'},
- {i:'at',n:'Temps d’accélération pulmonaire',u:'ms',d:'d',b:[105,80,60],x:[1,0,0],l:['> 105','80-105','60-79','< 60'],g:N4,p:'S',a:'Parasternale court axe (pulsé, chambre de chasse du VD)',o:'Haut œsophage 0° ou 90° ; TG 40-60°',e:'Catégorie B. PAC6 : ≤ 70 ms dans l’HTP sévère.',w:'at'},
+ {i:'at',n:'Temps d’accélération pulmonaire',u:'ms',d:'d',b:[105,80,60],x:[1,0,0],l:['> 105','80-105','60-79','< 60'],g:N4,p:'S',a:'Parasternale court axe (pulsé, chambre de chasse du VD)',o:'Haut œsophage 0° ou 90° ; TG 40-60° (tracé alors inversé)',e:'Catégorie B. PAC6 : ≤ 70 ms dans l’HTP sévère.',w:'at'},
  {i:'ap',n:'Diamètre du tronc pulmonaire',u:'mm',d:'u',b:[25],x:[1],l:['≤ 25','> 25'],g:[0,4],p:'D',a:'Parasternale court axe',o:'Aorte ascendante, 0°',e:'Catégorie B. Ou supérieur à celui de la racine aortique.'},
  {i:'r',n:'Rapport VD / VG basal',u:'',d:'u',b:[1],x:[1],l:['≤ 1','> 1'],g:[0,4],p:'D',a:'Apicale 4 cavités',o:'0-20°',e:'Catégorie A.',w:['4c','rv','D']},
  {i:'ie',n:'Indice d’excentricité du VG',u:'',d:'u',b:[1.1],x:[1],l:['≤ 1,1','> 1,1'],g:[0,4],p:'N',a:'Parasternale court axe',o:'TG 0°',e:'Catégorie A.'},
@@ -125,5 +125,30 @@ G.find(g=>g.id==='sev-im').k.push(['cw','Trace du Doppler continu','','q',0,0,0,
 G.find(g=>g.id==='sev-it').k.push(['cw','Trace du Doppler continu','','q',0,0,0,['Peu dense','Dense, parabolique','Dense, triangulaire'],'S','Apicale 4 cavités ou admission du VD (continu)','60° ou 100° (continu)','']);
 for(const g of G){g.valve=1;g.k=g.k.map(([i,n,u,d,m,s,x,l,p,a,o,e])=>({i,n,u,d,l:m===null?[l[2].replace('≥','<').replace('>','≤'),l[2]]:l,g:m===null?[5,3]:[1,2,3],b:m===null?[s]:[m,s],x:m===null?[x]:[d==='d'?1:0,x],p,a,o,e,w:(WV[g.id]||{})[i]}))}
 const EV=[...G,...E2];
+// Schémas par critère : [coupe ETT, coupe ETO], null = pas de coupe utile dans cette voie
+const w2=(t,o,p)=>{const f=x=>x&&[...x.split(' '),p];return{t:f(t),o:f(o)}};
+const WP={'sev-ra':{sva:w2('plax ccvg','lax ccvg','S'),svai:w2('plax ccvg','lax ccvg','S')},
+'sev-ia':{vc:w2('plax vc','lax vcia','D'),jet:w2('plax jetl','lax jetl','D'),sor:w2('plax pisaa','lax pisaa','D')},
+'sev-rm':{svm:w2('psax planm','tgsax planm','D')},
+'sev-im':{vc:w2('plax vcim','lax vcim','S'),pisa:w2('a4c pisam','lax pisa','S'),sor:w2('a4c pisam','lax pisa','S')},
+'sev-it':{vc:w2('a4c vct','rv vcit','S'),pisa:w2('a4c pisat','4c pisat','S'),sor:w2('a4c pisat','4c pisat','S'),vci:w2('sc vci','bicav vci','N')},
+'ev-hvg':{sep:w2('plax ep','tgsax ep','D'),pp:w2('plax ep','tgsax ep','D')},
+'ev-dvg':{dtd:w2('plax dtd','tgsax dtd','D'),dts:w2('plax dts','tgsax dts','S'),vtd:w2('a4c simp','4c simp','D'),vts:w2('a4c simp','4c simp','D')},
+'ev-fvg':{fe:w2('a4c simp','4c simp','D'),fac:w2('psax fac','tgsax fac','S')},
+'ev-dia':{og:w2('a4c la',null,'S')},
+'ev-fvd':{fac:w2('a4c rvfac','4c rvfac','D')},
+'ev-dvd':{b:w2('a4c rvb','4c rv','D'),m:w2('a4c rvm','4c rvm','D'),r:w2('a4c ratio','4c ratio','D'),sept:w2('psax sept','tgsax sept','N')},
+'ev-htp':{ap:w2('psaxb pa','uao pa','D'),r:w2('a4c ratio','4c ratio','D'),ie:w2('psax ie','tgsax ie','N'),od:w2('a4c ra','4c ra','S'),vci:w2('sc vci','bicav vci','N')},
+'ev-or':{og:w2('a4c la',null,'S'),od:w2('a4c ra','4c ra','S'),ov:w2('a4c ra','4c ra','S'),aag:w2(null,'bic aag','N')},
+'ev-per':{e:w2('plax eff','tgsax eff','D'),od:w2('a4c rac','4c rac','S'),vd:w2('plax rvc',null,'D'),g:w2(null,'4c clot','S'),vci:w2('sc vci','bicav vci','N')},
+'ev-ao':{a:w2('plax asc','lax asc','D'),c:w2('ssn arch','uao arch','D'),d:w2(null,'uao desc','D'),f:w2('ssn flap','lax flap','D')},
+'ev-cmh':{e:w2('plax sept','lax sept','D'),r:w2('plax ep','tgsax ep','D'),s:w2('plax sam','lax sam','S')},
+'ev-cmd':{d:w2('plax dtd','tgsax dtd','D'),fe:w2('a4c simp','4c simp','D')},'ev-cmr':{og:w2('a4c la',null,'S')}};
+for(const g of EV)for(const k of g.k||[]){const x=WP[g.id]?.[k.i];if(x)k.w=x;else if(Array.isArray(k.w))throw Error('schéma ETO seul : '+g.id+' '+k.i)}
+const VT={plax:['Parasternale long axe','ETT'],psax:['Parasternale court axe','ETT'],psaxb:['Parasternale court axe, base','ETT'],a4c:['Apicale 4 cavités','ETT'],sc:['Sous-costale, VCI','ETT'],ssn:['Sus-sternale','ETT']},VO={...V,uao:['Haut œsophage','0 à 90°']};
+// image d'un critère selon la voie ; une même image n'est montrée qu'une fois par page
+const im=(k,v)=>!k.w?null:typeof k.w==='string'?k.w:k.w[v?'o':'t'],OWN={'sev-rt':{rt:'gm'}};
+const own=(g,k,v)=>{const s=JSON.stringify(im(k,v));return g.k.find(x=>x.i===OWN[g.id]?.[im(k,v)])||g.k.find(x=>JSON.stringify(im(x,v))===s)};
+
 const pk=(o,s)=>o&&o.h?o[s?'f':'h']:o;
 const lev=(k,v,sx,b)=>{if(v===null)return null;if(k.d==='q')return v;b=b||pk(k.b,sx);let n=0;b.forEach((y,i)=>{if(k.d==='u'?(k.x[i]?v>y:v>=y):(k.x[i]?v<=y:v<y))n=i+1});return n};
