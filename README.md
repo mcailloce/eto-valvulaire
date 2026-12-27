@@ -4,6 +4,7 @@ Aide-mémoire personnel pour l'ETO peropératoire en chirurgie valvulaire : mesu
 
 - `index.html` : page et styles
 - `data.js` : mesures, seuils et sources
+- `sev.js` : critères de sévérité ETT/ETO (RA, IA, RM, IM, RT, IT)
 - `draw.js` : schémas des coupes
 - `app.js` : navigation, recherche, calculateurs
 
@@ -13,7 +14,7 @@ Page statique : https://mcailloce.github.io/eto-valvulaire/
 
 ## Sources
 
-Valeurs relevées dans le [Précis d'anesthésie cardiaque 6](https://pac6.ch) (P.-G. Chassot, D. Bettex) et les [recommandations ESC/EACTS 2025](https://doi.org/10.1093/eurheartj/ehaf194). Les textes et figures d'origine restent la propriété de leurs auteurs ; les schémas de ce dépôt sont originaux.
+Valeurs relevées dans le [Précis d'anesthésie cardiaque 6](https://pac6.ch) (P.-G. Chassot, D. Bettex) et les [recommandations ESC/EACTS 2025](https://doi.org/10.1093/eurheartj/ehaf194), ainsi que les documents ASE/EACVI listés dans l'application. Les textes et figures d'origine restent la propriété de leurs auteurs ; les schémas de ce dépôt sont originaux.
 
 ## Avertissement
 
